@@ -1,14 +1,22 @@
 import express from 'express';
-import ProdutosRoutes from './routes/ProdutosRoutes.js'
-import categoriaRoutes from './routes/categoriaRoutes.js';
+import path from "path";
+import cors from 'cors';
+import produtoRoutes from './routes/product.routes.js'
+import categoriaRoutes from './routes/category.routes.js'
+import ImageRoutes from "./routes/Image.routes.js"
+import errorHandler from './middleware/errorHandler.js';
+
 
 const app = express();
+
+app.use (cors());
 app.use(express.json());
+app.use("/uploads", express.static(path.resolve("uploads")))
 
-http://localhost:3000/produtos
-app.use("/categoria", categoriaRoutes);
+app.use("/produtos", produtoRoutes);
+app.use("/categorias", categoriaRoutes);
+app.use("/images", ImageRoutes)
 
-http://localhost:3000/categoria
-app.use("/produto", ProdutosRoutes);
+app.use(errorHandler);
 
 export default app;
